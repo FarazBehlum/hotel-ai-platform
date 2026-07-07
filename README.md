@@ -8,6 +8,13 @@ The current voice assistant is named **Savannah** (matching the VAPI TTS
 voice used), deployed for the Wisconsin Union Hotel & Club Suites in Madison,
 WI as the first pilot target.
 
+## Demo
+
+Here is a demo of what Savannah does!!
+
+https://github.com/user-attachments/assets/15cf074b-e21c-4925-9569-0cd517c3516b
+
+
 ## What Savannah does
 
 Savannah answers inbound calls to the hotel and handles the calls a
