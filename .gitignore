@@ -1,0 +1,29 @@
+# Secrets. VAPI keys, Anthropic keys, and any future PMS credentials belong
+# in a local .env that is never committed. This repo is public.
+.env
+.env.*
+!.env.example
+*.pem
+credentials.json
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Editors
+.vscode/
+.idea/
+
+# Logs and scratch
+*.log
+tmp/

@@ -17,7 +17,9 @@ call, then move toward pilot outreach.
       transfer tool reports successful invocation but the destination phone
       hasn't rung across multiple test attempts; root cause not yet
       identified — see OPEN_QUESTIONS.md)
-- [ ] First pilot hotel conversation
+- [~] First pilot hotel conversation — outreach conversations with the hotel
+      have started. Savannah has not been demoed to them yet, and is not
+      handling any real guest calls.
 - [ ] Seed conversations / advisor outreach
 
 ## Deferred to later phases (see OPEN_QUESTIONS.md and DECISIONS.md)

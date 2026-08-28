@@ -4,13 +4,24 @@ AI voice assistant for hotel front desk operations. Automates repetitive
 inbound call handling so front desk staff can focus on guests in front of
 them.
 
-The current voice assistant is named **Savannah** (matching the VAPI TTS
-voice used), deployed for the Wisconsin Union Hotel & Club Suites in Madison,
-WI as the first pilot target.
+The voice assistant is named **Savannah** (matching the VAPI TTS voice
+used). It is configured for the Wisconsin Union Hotel & Club Suites in
+Madison, WI — the first pilot target.
+
+**Status.** Core conversation flows are built and validated through multiple
+rounds of real test calls. Not yet running live at a hotel; outreach
+conversations have started. One known blocker — emergency call transfer does
+not complete end-to-end — is unresolved and tracked in
+[OPEN_QUESTIONS.md](./OPEN_QUESTIONS.md).
+
+**Built with.** [VAPI](https://vapi.ai) for voice orchestration and
+telephony, Claude as the LLM, and a single structured system prompt holding
+the entire assistant behavior. No PMS integration yet — reservation and
+guest data are mock data embedded in that prompt.
 
 ## Demo
 
-Here is a demo of what Savannah does!!
+A recorded call with Savannah, walking through the flows described below.
 
 https://github.com/user-attachments/assets/15cf074b-e21c-4925-9569-0cd517c3516b
 
@@ -67,19 +78,20 @@ Every file in this repo exists to support that — nothing here is process for
 its own sake.
 
 ## Structure
-- `PRODUCT_VISION.md` — what we're building and why
-- `ARCHITECTURE.md` — how it's built
-- `DECISIONS.md` — why we chose what we chose (append-only log)
-- `CONSTRAINTS.md` — hard limits (security, scope, what's explicitly out)
-- `ASSUMPTIONS.md` — things we believe but haven't verified
-- `OPEN_QUESTIONS.md` — unresolved stuff, revisit before each phase
-- `PROJECT_ROADMAP.md` — what phase we're in
+- [`PRODUCT_VISION.md`](./PRODUCT_VISION.md) — what we're building and why
+- [`ARCHITECTURE.md`](./ARCHITECTURE.md) — how it's built
+- [`DECISIONS.md`](./DECISIONS.md) — why we chose what we chose (append-only log)
+- [`CONSTRAINTS.md`](./CONSTRAINTS.md) — hard limits (security, scope, what's explicitly out)
+- [`ASSUMPTIONS.md`](./ASSUMPTIONS.md) — things we believe but haven't verified
+- [`OPEN_QUESTIONS.md`](./OPEN_QUESTIONS.md) — unresolved stuff, revisit before each phase
+- [`PROJECT_ROADMAP.md`](./PROJECT_ROADMAP.md) — what phase we're in
 - `configs/` — per-deployment-target configuration (first: wisconsin_union)
-  - `configs/wisconsin_union/system_prompt.md` — the live, tested VAPI system
-    prompt for Savannah. This file should stay in sync with what's actually
-    deployed in the VAPI dashboard — update here whenever the live prompt
-    changes.
-- `modules/` — actual code, filled in as built
+  - [`configs/wisconsin_union/system_prompt.md`](./configs/wisconsin_union/system_prompt.md)
+    — the live, tested VAPI system prompt for Savannah. This file should stay
+    in sync with what's actually deployed in the VAPI dashboard — update here
+    whenever the live prompt changes.
+- `modules/` — actual code, filled in as built (empty for now: all behavior
+  currently lives in the system prompt)
 
 First deployment target: Wisconsin Union Hotel & Club Suites, Madison, WI.
 
@@ -93,6 +105,17 @@ Emergency escalation *logic* (correctly detecting urgent situations,
 dropping other workflows, invoking the transfer tool, and falling back
 gracefully) is also validated. Whether the actual call handoff to the
 destination phone completes end-to-end is currently unresolved — see
-`OPEN_QUESTIONS.md`.
+[OPEN_QUESTIONS.md](./OPEN_QUESTIONS.md).
 
-See `PROJECT_ROADMAP.md` for what's next.
+On the pilot itself: outreach conversations with the hotel have started, but
+Savannah has not been demoed to them yet and is not handling any real guest
+calls. Everything validated so far was validated on test calls placed by the
+project.
+
+See [PROJECT_ROADMAP.md](./PROJECT_ROADMAP.md) for what's next.
+
+## License
+
+[MIT](./LICENSE) for the code and documentation in this repository. Hotel
+names, rates, policies, and other property-specific details are included for
+demonstration purposes and are not covered by it.
